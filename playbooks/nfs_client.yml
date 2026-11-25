@@ -1,0 +1,26 @@
+
+---
+- name: Configure NFS client
+  hosts: dori.nti.tul.cz
+  become: true
+
+  tasks:
+    - name: Install NFS client package
+      ansible.builtin.dnf:
+        name: nfs-utils
+        state: present
+
+    - name: Create local mount directory
+      ansible.builtin.file:
+        path: /mnt/nfs
+        state: directory
+        mode: '0755'
+
+    - name: Mount NFS share from teammate
+      ansible.posix.mount:
+        path: /mnt/nfs
+        src: "{{ nfs_server_ip }}:/srv/nfs/share"
+        fstype: nfs
+        opts: defaults
+        state: mounted
+

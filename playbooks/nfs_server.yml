@@ -1,0 +1,39 @@
+
+---
+- name: Configure NFS server
+  hosts: dori.nti.tul.cz
+  become: true
+
+  tasks:
+    - name: Install NFS server package
+      ansible.builtin.dnf:
+        name: nfs-utils
+        state: present
+
+    - name: Create shared directory
+      ansible.builtin.file:
+        path: /srv/nfs/share
+        state: directory
+        owner: nobody
+        group: nobody
+        mode: '0777'
+
+    - name: Configure NFS export
+      ansible.builtin.lineinfile:
+        path: /etc/exports
+        line: '/srv/nfs/share *(rw,sync,no_subtree_check)'
+        state: present
+      notify: Restart NFS server
+
+    - name: Enable and start NFS server
+      ansible.builtin.service:
+        name: nfs-server
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Restart NFS server
+      ansible.builtin.service:
+        name: nfs-server
+        state: restarted
+
