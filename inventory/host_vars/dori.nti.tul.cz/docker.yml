@@ -1,0 +1,2 @@
+docker_firewall_zone: home
+docker_test_port: 8080

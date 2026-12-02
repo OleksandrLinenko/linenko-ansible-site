@@ -1,0 +1,13 @@
+---
+docker_packages:
+  - dnf-plugins-core
+  - docker-ce
+  - docker-ce-cli
+  - containerd.io
+  - docker-buildx-plugin
+  - docker-compose-plugin
+
+docker_service_name: docker
+docker_test_image: nginxdemos/hello
+docker_test_container: docker-test
+docker_test_port: 8080

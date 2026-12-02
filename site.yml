@@ -5,3 +5,4 @@
 - import_playbook: playbooks/server.yml
 - import_playbook: playbooks/users.yml
 - import_playbook: playbooks/samba.yml
+- import_playbook: playbooks/docker.yml

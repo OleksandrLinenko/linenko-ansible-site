@@ -1,0 +1,3 @@
+---
+docker_repository_file: /etc/yum.repos.d/docker-ce.repo
+docker_repository_url: https://download.docker.com/linux/rocky/docker-ce.repo

@@ -1,0 +1,25 @@
+---
+- name: Install Docker and run test container
+  hosts: dori.nti.tul.cz
+  become: true
+
+  roles:
+    - docker
+
+  tasks:
+    - name: Open HTTP port in firewall
+      ansible.posix.firewalld:
+        port: "{{ docker_test_port }}/tcp"
+        zone: "{{ docker_firewall_zone }}"
+        permanent: true
+        immediate: true
+        state: enabled
+
+    - name: Run test web container
+      community.docker.docker_container:
+        name: "{{ docker_test_container }}"
+        image: "{{ docker_test_image }}"
+        state: started
+        restart_policy: always
+        ports:
+          - "[::]:{{ docker_test_port }}:80"
